@@ -19,9 +19,7 @@ jobs:
         # One native lib serves all CPython 3.x (ctypes binding, not a C-API
         # extension), so a small Python spread is enough to prove the pure-Python
         # wrapper + the bundled lib load and run everywhere.
-        python: ["3.8", "3.12"]
-        exclude:
-          python: ["3.12"]
+        python: ["3.12"]
         include:
           # setup-python still ships 3.8 for Ubuntu 24.04. Keep the
           # package's Python floor covered as ubuntu-latest moves on.
