@@ -31,14 +31,14 @@ __all__ = [
 #: Version of this Python package (PEP 396). Floats independently of the bundled
 #: ``sasso`` compiler crate, whose version is :func:`compiler_version`. This is
 #: the single source of truth: ``pyproject.toml`` reads it dynamically.
-__version__ = "0.1.2"
+__version__ = "0.2.0"
 
 
 def compiler_version() -> str:
     """Return the version of the bundled native ``sasso`` compiler.
 
     This is the version of the Rust ``sasso`` crate the wheel was built against
-    (e.g. ``"0.6.0"``), reported by the native library's ``sasso_version()``. It
+    (e.g. ``"0.23.2"``), reported by the native library's ``sasso_version()``. It
     is distinct from :data:`__version__`, which is the version of this Python
     package.
     """

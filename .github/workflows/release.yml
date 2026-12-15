@@ -31,12 +31,11 @@ jobs:
   # -------------------------------------------------------------------------
   # Linux (x86_64 + aarch64, glibc/manylinux + musl/musllinux) — built INSIDE the
   # official PyPA containers so the baseline is correct and auditwheel can
-  # vendor/verify against it. aarch64 is cross-built by running the aarch64
-  # container under QEMU binfmt emulation (simple, no cross-linker setup).
+  # vendor/verify against it. Run each image on a matching native runner.
   # -------------------------------------------------------------------------
   linux:
     name: linux ${{ matrix.arch }} · ${{ matrix.libc }}
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.runner }}
     strategy:
       fail-fast: false
       matrix:
@@ -53,45 +52,34 @@ jobs:
             linux_tag: linux_x86_64
             plat: manylinux_2_17_x86_64
             rustflags: ""
-            qemu: false
+            runner: ubuntu-latest
           - arch: x86_64
             libc: musllinux
             image: quay.io/pypa/musllinux_1_2_x86_64
             linux_tag: linux_x86_64
             plat: musllinux_1_2_x86_64
             rustflags: "-C target-feature=-crt-static"
-            qemu: false
+            runner: ubuntu-latest
           - arch: aarch64
             libc: manylinux
             image: quay.io/pypa/manylinux2014_aarch64
             linux_tag: linux_aarch64
             plat: manylinux_2_17_aarch64
             rustflags: ""
-            qemu: true
+            runner: ubuntu-24.04-arm
           - arch: aarch64
             libc: musllinux
             image: quay.io/pypa/musllinux_1_2_aarch64
             linux_tag: linux_aarch64
             plat: musllinux_1_2_aarch64
             rustflags: "-C target-feature=-crt-static"
-            qemu: true
+            runner: ubuntu-24.04-arm
     steps:
       - uses: actions/checkout@v6
-
-      # aarch64 wheels are cross-built by running the aarch64 PyPA container under
-      # QEMU binfmt emulation — the simplest correct option (no cross-linker
-      # setup; the lib is genuinely compiled for aarch64 inside the container, and
-      # auditwheel verifies the glibc/musl baseline against that container).
-      - name: Set up QEMU (aarch64 emulation)
-        if: ${{ matrix.qemu }}
-        uses: docker/setup-qemu-action@v4
-        with:
-          platforms: arm64
 
       - name: Build, retag & repair wheel inside ${{ matrix.image }}
         run: |
           docker run --rm \
-            ${{ matrix.qemu && '--platform linux/arm64' || '' }} \
             -v "$PWD":/io -w /io \
             -e LINUX_TAG=${{ matrix.linux_tag }} \
             -e PLAT=${{ matrix.plat }} \
@@ -132,14 +120,14 @@ jobs:
           if-no-files-found: error
 
   # -------------------------------------------------------------------------
-  # macOS — both arches built on the arm64 runner (macos-14). The x86_64 dylib
+  # macOS — both arches built on the arm64 runner (macos-15). The x86_64 dylib
   # is CROSS-COMPILED (cargo --target x86_64-apple-darwin); delocate inspects/
   # repairs it without running it. We avoid the macos-13 (Intel) runner pool,
   # whose long/unreliable queue otherwise blocks the whole release.
   # -------------------------------------------------------------------------
   macos:
     name: macos ${{ matrix.arch }}
-    runs-on: macos-14
+    runs-on: macos-15
     strategy:
       fail-fast: false
       matrix:

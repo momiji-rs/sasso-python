@@ -116,6 +116,9 @@ The **package** version (`sasso.__version__`) floats independently of the
 
 | sasso (PyPI) | bundles core `sasso` crate |
 | --- | --- |
+| 0.2.0 | 0.23.2 |
+| 0.1.2 | 0.6.3 |
+| 0.1.1 | 0.6.0 |
 | 0.1.0 | 0.6.0 |
 
 Each release notes its bundled core version in the [CHANGELOG](CHANGELOG.md).

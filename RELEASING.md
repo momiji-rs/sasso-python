@@ -50,15 +50,13 @@ serves every CPython 3.x**. We therefore build a single wheel per target tagged
 - **Linux** builds run *inside* the official PyPA containers (rustup is installed
   in-container; the images have no rust). The glibc image is
   `quay.io/pypa/manylinux2014_<arch>` — **`manylinux_2_17_<arch>` is not a
-  published image name** (quay returns "unauthorized"), though it *is* the
-  auditwheel policy name. **aarch64** is cross-built by running the aarch64
-  container under **QEMU** binfmt emulation — correct, but slow (~15–20 min for
-  the emulated `cargo build`).
+  published image name. The x86_64 and aarch64 containers run on matching
+  GitHub runners (`ubuntu-latest` and `ubuntu-24.04-arm`).
 - **musllinux** (Alpine) needs **`RUSTFLAGS=-C target-feature=-crt-static`**:
   the musl target defaults to a *static* C runtime, which can't produce a
   cdylib (`error: cannot produce cdylib for x86_64-unknown-linux-musl`); the flag
   links musl dynamically so a `.so` can be built.
-- **macOS** builds **both arches on the `macos-14` (arm64) runner**; the x86_64
+- **macOS** builds **both arches on the `macos-15` (arm64) runner**; the x86_64
   dylib is **cross-compiled** (`cargo --target x86_64-apple-darwin`, with the
   target added via `dtolnay/rust-toolchain`'s `targets:`). `delocate` inspects
   and repairs the cross-built dylib without executing it. We deliberately do
@@ -68,7 +66,7 @@ serves every CPython 3.x**. We therefore build a single wheel per target tagged
   (a CI assertion enforces this); installing from sdist requires a Rust toolchain.
 - **Action versions** are kept on the Node-24 majors (`actions/checkout@v6`,
   `actions/upload-artifact@v7`, `actions/download-artifact@v8`,
-  `actions/setup-python@v6`, `docker/setup-qemu-action@v4`).
+  `actions/setup-python@v6`).
 
 ### Local cross-compile caveat
 
