@@ -16,13 +16,13 @@ import sasso
 def test_package_version_is_independent():
     # The PACKAGE version (this Python distribution) floats independently of the
     # bundled compiler; it is a plain semver string, not the compiler version.
-    assert sasso.__version__ == "0.1.2"
+    assert sasso.__version__ == "0.2.0"
 
 
 def test_compiler_version_is_bundled_core():
     # compiler_version() reports the native sasso crate the wheel was built
-    # against. This release bundles core 0.6.3.
-    assert sasso.compiler_version() == "0.6.3"
+    # against. This release bundles core 0.23.2.
+    assert sasso.compiler_version() == "0.23.2"
     assert sasso.compiler_version() != sasso.__version__
 
 

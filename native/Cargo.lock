@@ -4,13 +4,22 @@ version = 3
 
 [[package]]
 name = "sasso"
-version = "0.6.3"
+version = "0.23.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4bcc15ed0914f0ad1a1ed01b1aa236511eada9f911d5ab80cdd17dcf233d9a95"
+checksum = "6075cc2cd46a4f601e886974b9c4c8254b3c4e3d706b5a47a4d7059f739c4f91"
+dependencies = [
+ "sasso-core",
+]
+
+[[package]]
+name = "sasso-core"
+version = "0.23.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "44bd584fa8e82c5bf582af091111f5800380e89d2dc8efb9efa7b2bb49a83443"
 
 [[package]]
 name = "sasso-native"
-version = "0.6.3"
+version = "0.23.2"
 dependencies = [
  "sasso",
 ]

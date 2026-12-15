@@ -7,7 +7,7 @@ public ``sasso.compile`` / ``sasso.Importer`` surface is built on top of it in
 ``__init__.py`` so that a user never sees a ``ctypes`` type.
 
 The struct layouts below mirror ``native/include/sasso.h`` exactly. They are
-locked to the C ABI of the vendored ``native/src/lib.rs`` (core ``sasso 0.6.0``);
+locked to the C ABI of the vendored ``native/src/lib.rs`` (core ``sasso 0.23.2``);
 a change to either must be made in lockstep with the other.
 """
 from __future__ import annotations

@@ -8,6 +8,18 @@ release notes the exact core crate version it bundles.
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-15
+
+### Changed
+
+- Bundle [sasso 0.23.2](https://github.com/momiji-rs/sasso/blob/v0.23.2/CHANGELOG.md)
+  in place of 0.6.3. The Python API is unchanged. The compiler now checks
+  more argument errors, including duplicate positional and named arguments,
+  and rejects invalid extensions across media queries. Review any affected
+  stylesheets when upgrading.
+- Refresh the vendored C binding. `compiler_version()` now reads the version
+  directly from the linked compiler. The C struct layouts are unchanged.
+
 ## [0.1.2] - 2026-06-25
 
 Bundles the `sasso` compiler crate **v0.6.3** (was v0.6.0), which brings
