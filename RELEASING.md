@@ -58,7 +58,7 @@ serves every CPython 3.x**. We therefore build a single wheel per target tagged
   the musl target defaults to a *static* C runtime, which can't produce a
   cdylib (`error: cannot produce cdylib for x86_64-unknown-linux-musl`); the flag
   links musl dynamically so a `.so` can be built.
-- **macOS** builds **both arches on the `macos-14` (arm64) runner**; the x86_64
+- **macOS** builds **both arches on the `macos-15` (arm64) runner**; the x86_64
   dylib is **cross-compiled** (`cargo --target x86_64-apple-darwin`, with the
   target added via `dtolnay/rust-toolchain`'s `targets:`). `delocate` inspects
   and repairs the cross-built dylib without executing it. We deliberately do

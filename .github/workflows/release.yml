@@ -132,14 +132,14 @@ jobs:
           if-no-files-found: error
 
   # -------------------------------------------------------------------------
-  # macOS — both arches built on the arm64 runner (macos-14). The x86_64 dylib
+  # macOS — both arches built on the arm64 runner (macos-15). The x86_64 dylib
   # is CROSS-COMPILED (cargo --target x86_64-apple-darwin); delocate inspects/
   # repairs it without running it. We avoid the macos-13 (Intel) runner pool,
   # whose long/unreliable queue otherwise blocks the whole release.
   # -------------------------------------------------------------------------
   macos:
     name: macos ${{ matrix.arch }}
-    runs-on: macos-14
+    runs-on: macos-15
     strategy:
       fail-fast: false
       matrix:
